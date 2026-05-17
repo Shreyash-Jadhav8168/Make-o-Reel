@@ -1,0 +1,10 @@
+file 'b4f58295b6c72def068836b6682f4b71.jpg'
+duration 2
+file 'b4f58295b6c72def068836b6682f4b71.jpg'
+duration 2
+file 'download_4.jpg'
+duration 2
+file 'download_5.jpg'
+duration 2
+file 'images.jpg'
+duration 2

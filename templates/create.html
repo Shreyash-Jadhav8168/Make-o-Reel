@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Create Reel - AI Reel Generator{% endblock %}
+
+{% block extra_css %} 
+<link rel="stylesheet" href="{{ url_for('static', filename='css/create.css') }}">
+<style>
+  .feature-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    justify-content: center;
+  }
+  .badge-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border: 1px solid #667eea55;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    color: #667eea;
+    font-weight: 600;
+  }
+  .music-section {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px dashed #ccc;
+    border-radius: 12px;
+    background: #fafafa;
+  }
+  .music-section label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .music-section small {
+    color: #888;
+    display: block;
+    margin-top: 6px;
+  }
+  .ai-notice {
+    background: linear-gradient(135deg, #667eea11, #764ba211);
+    border-left: 3px solid #667eea;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 18px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="upload-section">
+    <div class="container">
+        <div class="upload-container">
+            <h1 class="upload-title">Create Your Reel</h1>
+            <p class="upload-instructions">Upload your images and add voiceover text to generate an amazing reel.</p>
+
+            <!-- Feature badges -->
+            <div class="feature-badges">
+                <span class="badge-item">✨ AI-Powered Enhancement</span>
+                <span class="badge-item">🎬 Smart Crossfade Stitching</span>
+                <span class="badge-item">🎵 Music Integration</span>
+            </div>
+
+            <div class="ai-notice">
+                🤖 <strong>AI Enhancement ON</strong> — Your images will be automatically brightened, sharpened, and color-boosted before rendering.
+            </div>
+            
+            <form action="/create" enctype="multipart/form-data" method="post" class="dropzone" id="myDropzone">
+                <div class="fallback">
+                    <div id="fileInputs">
+                        <div class="file-input-group">
+                            <input name="file1" type="file" accept="image/*" class="file-input" />
+                            <input name="uuid" type="hidden" value="{{ id }}" />
+                            <button type="button" class="remove-file-btn" onclick="removeFileInput(this)" disabled>×</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-file-btn" onclick="addFileInput()">+ Add Image</button>
+                </div>
+                
+                <div class="text-input-container">
+                    <textarea class="text-input" id="textInput" name="text"
+                        placeholder="Enter voiceover text (AI will convert this to speech)..." rows="4"></textarea>
+                </div>
+
+                <!-- Feature 3: Music Integration -->
+                <div class="music-section">
+                    <label>🎵 Background Music (optional)</label>
+                    <input type="file" name="music" accept=".mp3,.wav,.m4a" class="file-input" />
+                    <small>Upload an MP3/WAV file to play softly behind the voiceover. Music will be mixed at 20% volume.</small>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    🚀 Create Reel
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let fileCounter = 2;
+
+    function addFileInput() {
+        const fileInputs = document.getElementById('fileInputs');
+        const newFileInput = document.createElement('div');
+        newFileInput.className = 'file-input-group';
+        newFileInput.innerHTML = `
+            <input name="file${fileCounter}" type="file" accept="image/*" class="file-input" />
+            <button type="button" class="remove-file-btn" onclick="removeFileInput(this)">×</button>
+        `;
+        fileInputs.appendChild(newFileInput);
+        fileCounter++;
+    }
+
+    function removeFileInput(button) {
+        button.parentElement.remove();
+    }
+
+    // Show loading state on submit
+    document.getElementById('myDropzone').addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = '⏳ Processing... (check back in a moment)';
+        btn.disabled = true;
+    });
+</script>
+{% endblock %}
